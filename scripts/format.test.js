@@ -89,7 +89,11 @@ test("WebAssembly is a single word proper noun", () => {
 
 test('getTranscripts works as expected', async () => {
     const transcripts = await getTranscripts()
-    // TODO: What are good ways to test this function?
+    expect(Array.isArray(transcripts)).toBe(true)
+    expect(transcripts.length).toBeGreaterThan(0)
+    expect(transcripts.every(name => name.endsWith('.md'))).toBe(true)
+    // Transcripts live one directory deep, never at the repo root
+    expect(transcripts.every(name => name.includes(path.sep))).toBe(true)
 })
 
 
